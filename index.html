@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Road Safety Alert System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+    <div class="loader"></div>
+    <div class="preloader-title">Road Safety Alert System</div>
+    <div class="preloader-subtitle">Monitoring high-risk zones in Kathmandu Valley</div>
+</div>
+
+<h2>Road Safety Alert System - Kathmandu Valley</h2>
+<div id="map"></div>
+
+<div id="welcome-info">
+    <h3><i class="fas fa-info-circle"></i> Welcome to Road Safety Alert System</h3>
+    <p>This system monitors users traveling through Kathmandu Valley and provides real-time alerts when approaching high-risk zones.</p>
+    <p>Red circles on the map represent accident-prone areas. The system will alert you when entering these zones.</p>
+    <button id="got-it-btn">Got it!</button>
+</div>
+
+<div id="alert-panel">
+    <h3><i class="fas fa-exclamation-triangle"></i> SAFETY ALERT</h3>
+    <p>User has entered a high-risk zone! Immediate attention required.</p>
+</div>
+
+<div id="controls">
+    <button id="start-demo"><i class="fas fa-play"></i> Start Demo</button>
+    <button id="stop-demo"><i class="fas fa-stop"></i> Stop Demo</button>
+</div>
+
+<!-- Chatbot toggle button -->
+<button id="chat-toggle-btn" aria-label="Toggle Kathmandu Road Safety Assistant">
+    <i class="fas fa-robot"></i>
+</button>
+
+<!-- Chatbot container -->
+<div id="chatbot" role="region" aria-live="polite" aria-label="Kathmandu Road Safety Assistant Chatbot">
+    <div class="chat-header" tabindex="0" aria-expanded="false" aria-controls="chat-messages">
+        <h3>🚨 Kathmandu Road Safety Assistant</h3>
+    </div>
+    <div class="chat-body" id="chat-messages" tabindex="0">
+        <div class="message bot-message">
+            Namaste! I help drivers navigate Kathmandu's high-risk zones. Ask me about:
+            <ul>
+                <li>Accident-prone areas (Kalanki, Koteshwor, Gongabu)</li>
+                <li>Alternative routes</li>
+                <li>Safety alerts</li>
+                <li>Road conditions</li>
+            </ul>
+        </div>
+    </div>
+    <input type="text" id="user-input" placeholder="Ask about Kathmandu road safety..." aria-label="User input for road safety questions">
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.min.js"></script>
+
+<!-- Alert Sound -->
+<audio id="alert-sound" preload="auto">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Local JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
